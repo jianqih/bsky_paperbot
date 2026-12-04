@@ -136,12 +136,7 @@ class ArxivBot:
         result = {}
         
         for entry in feed.entries:
-            announce_type = None
-            if hasattr(entry, 'tags'):
-                for tag in entry.tags:
-                    if hasattr(tag, 'term') and tag.term in ['new', 'cross', 'replace', 'replace-cross']:
-                        announce_type = tag.term
-                        break
+            announce_type = getattr(entry, 'arxiv_announce_type', None)
             
             if announce_type != 'new':
                 continue
