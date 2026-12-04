@@ -130,8 +130,26 @@ class ArxivBot:
         post_builder = client_utils.TextBuilder().link("arXiv", link).text(post_text)
         self.client.send_post(post_builder, embed=embed)
 
-    def get_arxiv_feed(self, subject: str = "cs.AI") -> Dict:
-        """Fetch and parse arxiv RSS feed, filtering for 'new' announce_type only"""
+    def _is_ai_related(self, text: str) -> bool:
+        """Check if text contains AI-related keywords"""
+        text_lower = text.lower()
+        
+        ai_patterns = [
+            r'\bai\b',
+            r'artificial\s+intelligence',
+            r'large\s+language\s+models?',
+            r'\bllms?\b',
+            r'generative\s+ai'
+        ]
+        
+        for pattern in ai_patterns:
+            if re.search(pattern, text_lower):
+                return True
+        
+        return False
+
+    def get_arxiv_feed(self, subject: str = "econ") -> Dict:
+        """Fetch and parse arxiv econ RSS feed, filtering for 'new' AI-related papers only"""
         feed = feedparser.parse(f"https://rss.arxiv.org/rss/{subject}")
         result = {}
         
@@ -141,14 +159,21 @@ class ArxivBot:
             if announce_type != 'new':
                 continue
             
+            title = entry.title.strip()
+            description = (
+                entry.description.split("Abstract:", 1)[1].strip()
+                if "Abstract:" in entry.description
+                else entry.description.strip()
+            )
+            
+            combined_text = f"{title} {description}"
+            if not self._is_ai_related(combined_text):
+                continue
+            
             result[entry.link.strip()] = {
-                "title": entry.title.strip(),
+                "title": title,
                 "link": entry.link.strip(),
-                "description": (
-                    entry.description.split("Abstract:", 1)[1].strip()
-                    if "Abstract:" in entry.description
-                    else entry.description.strip()
-                ),
+                "description": description,
                 "authors": ", ".join(
                     [name.split()[-1] for name in entry.author.split(", ")][:3]
                 )
@@ -157,7 +182,7 @@ class ArxivBot:
         
         return result
 
-    def update_archive(self, feed: Dict, archive_file: str = "combined_ai.json") -> tuple:
+    def update_archive(self, feed: Dict, archive_file: str = "combined_econ_ai.json") -> tuple:
         """Update archive with new entries"""
         try:
             with open(archive_file, "r") as f:
@@ -184,7 +209,7 @@ class ArxivBot:
         is_first_run = len(archive) == 0
         
         if is_first_run:
-            print(f"First run: archived {len(feed)} papers from cs.AI feed. No posts made.")
+            print(f"First run: archived {len(feed)} AI-related papers from econ feed. No posts made.")
             return
 
         for k, v in feed.items():
