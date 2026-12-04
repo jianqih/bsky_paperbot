@@ -130,27 +130,59 @@ class ArxivBot:
         post_builder = client_utils.TextBuilder().link("arXiv", link).text(post_text)
         self.client.send_post(post_builder, embed=embed)
 
-    def get_arxiv_feed(self, subject: str = "econ.em+stat.me") -> Dict:
-        """Fetch and parse arxiv RSS feed"""
+    def _is_ai_related(self, text: str) -> bool:
+        """Check if text contains AI-related keywords"""
+        text_lower = text.lower()
+        
+        ai_patterns = [
+            r'\bai\b',
+            r'artificial\s+intelligence',
+            r'large\s+language\s+models?',
+            r'\bllms?\b',
+            r'generative\s+ai'
+        ]
+        
+        for pattern in ai_patterns:
+            if re.search(pattern, text_lower):
+                return True
+        
+        return False
+
+    def get_arxiv_feed(self, subject: str = "econ") -> Dict:
+        """Fetch and parse arxiv econ RSS feed, filtering for 'new' AI-related papers only"""
         feed = feedparser.parse(f"https://rss.arxiv.org/rss/{subject}")
-        return {
-            entry.link.strip(): {
-                "title": entry.title.strip(),
+        result = {}
+        
+        for entry in feed.entries:
+            announce_type = getattr(entry, 'arxiv_announce_type', None)
+            
+            if announce_type != 'new':
+                continue
+            
+            title = entry.title.strip()
+            description = (
+                entry.description.split("Abstract:", 1)[1].strip()
+                if "Abstract:" in entry.description
+                else entry.description.strip()
+            )
+            
+            combined_text = f"{title} {description}"
+            if not self._is_ai_related(combined_text):
+                continue
+            
+            result[entry.link.strip()] = {
+                "title": title,
                 "link": entry.link.strip(),
-                "description": (
-                    entry.description.split("Abstract:", 1)[1].strip()
-                    if "Abstract:" in entry.description
-                    else entry.description.strip()
-                ),
+                "description": description,
                 "authors": ", ".join(
                     [name.split()[-1] for name in entry.author.split(", ")][:3]
                 )
                 + (" et al" if len(entry.author.split(", ")) > 3 else ""),
             }
-            for entry in feed.entries
-        }
+        
+        return result
 
-    def update_archive(self, feed: Dict, archive_file: str = "combined.json") -> tuple:
+    def update_archive(self, feed: Dict, archive_file: str = "combined_econ_ai.json") -> tuple:
         """Update archive with new entries"""
         try:
             with open(archive_file, "r") as f:
@@ -173,24 +205,20 @@ class ArxivBot:
         """Main bot loop"""
         feed, archive = self.update_archive(self.get_arxiv_feed())
         new_posts = 0
+        
+        is_first_run = len(archive) == 0
+        
+        if is_first_run:
+            print(f"First run: archived {len(feed)} AI-related papers from econ feed. No posts made.")
+            return
 
-        # Post new papers
         for k, v in feed.items():
             if k not in archive:
                 self.create_post(v["title"], v["link"], v["description"], v["authors"])
                 time.sleep(random.randint(60, 300))
                 new_posts += 1
-
-        # Post random paper if no new ones found
-        if new_posts == 0 and len(archive) > 2:
-            paper = random.choice(list(archive.values()))
-            # if paper contains key authors - back-compat
-            if "authors" in paper:
-                auth = paper["authors"]
-            else:
-                auth = ""
-            self.create_post(paper["title"], paper["link"], paper["description"], auth)
-            time.sleep(random.randint(30, 60))
+        
+        print(f"Posted {new_posts} new papers.")
 
 
 def main():
