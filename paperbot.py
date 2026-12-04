@@ -130,11 +130,23 @@ class ArxivBot:
         post_builder = client_utils.TextBuilder().link("arXiv", link).text(post_text)
         self.client.send_post(post_builder, embed=embed)
 
-    def get_arxiv_feed(self, subject: str = "econ.em+stat.me") -> Dict:
-        """Fetch and parse arxiv RSS feed"""
+    def get_arxiv_feed(self, subject: str = "cs.AI") -> Dict:
+        """Fetch and parse arxiv RSS feed, filtering for 'new' announce_type only"""
         feed = feedparser.parse(f"https://rss.arxiv.org/rss/{subject}")
-        return {
-            entry.link.strip(): {
+        result = {}
+        
+        for entry in feed.entries:
+            announce_type = None
+            if hasattr(entry, 'tags'):
+                for tag in entry.tags:
+                    if hasattr(tag, 'term') and tag.term in ['new', 'cross', 'replace', 'replace-cross']:
+                        announce_type = tag.term
+                        break
+            
+            if announce_type != 'new':
+                continue
+            
+            result[entry.link.strip()] = {
                 "title": entry.title.strip(),
                 "link": entry.link.strip(),
                 "description": (
@@ -147,10 +159,10 @@ class ArxivBot:
                 )
                 + (" et al" if len(entry.author.split(", ")) > 3 else ""),
             }
-            for entry in feed.entries
-        }
+        
+        return result
 
-    def update_archive(self, feed: Dict, archive_file: str = "combined.json") -> tuple:
+    def update_archive(self, feed: Dict, archive_file: str = "combined_ai.json") -> tuple:
         """Update archive with new entries"""
         try:
             with open(archive_file, "r") as f:
@@ -173,24 +185,20 @@ class ArxivBot:
         """Main bot loop"""
         feed, archive = self.update_archive(self.get_arxiv_feed())
         new_posts = 0
+        
+        is_first_run = len(archive) == 0
+        
+        if is_first_run:
+            print(f"First run: archived {len(feed)} papers from cs.AI feed. No posts made.")
+            return
 
-        # Post new papers
         for k, v in feed.items():
             if k not in archive:
                 self.create_post(v["title"], v["link"], v["description"], v["authors"])
                 time.sleep(random.randint(60, 300))
                 new_posts += 1
-
-        # Post random paper if no new ones found
-        if new_posts == 0 and len(archive) > 2:
-            paper = random.choice(list(archive.values()))
-            # if paper contains key authors - back-compat
-            if "authors" in paper:
-                auth = paper["authors"]
-            else:
-                auth = ""
-            self.create_post(paper["title"], paper["link"], paper["description"], auth)
-            time.sleep(random.randint(30, 60))
+        
+        print(f"Posted {new_posts} new papers.")
 
 
 def main():
