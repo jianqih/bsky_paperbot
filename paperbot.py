@@ -2,7 +2,7 @@ import json
 import random
 import re
 import time
-from typing import Dict
+from typing import Dict, Optional
 import feedparser
 from atproto import Client, client_utils
 import shutil
@@ -10,6 +10,8 @@ import subprocess
 import hashlib
 import tempfile
 import os
+import xml.etree.ElementTree as ET
+import urllib.request
 
 
 class ArxivBot:
@@ -182,6 +184,51 @@ class ArxivBot:
         
         return result
 
+    def fetch_arxiv_paper(self, arxiv_id: str) -> Optional[Dict]:
+        """Fetch a specific paper from arXiv API by ID"""
+        try:
+            url = f"http://export.arxiv.org/api/query?id_list={arxiv_id}"
+            with urllib.request.urlopen(url) as response:
+                xml_data = response.read().decode('utf-8')
+            
+            root = ET.fromstring(xml_data)
+            ns = {'atom': 'http://www.w3.org/2005/Atom'}
+            
+            entry = root.find('atom:entry', ns)
+            if entry is None:
+                return None
+            
+            title_elem = entry.find('atom:title', ns)
+            summary_elem = entry.find('atom:summary', ns)
+            
+            authors = []
+            for author in entry.findall('atom:author', ns):
+                name_elem = author.find('atom:name', ns)
+                if name_elem is not None:
+                    authors.append(name_elem.text)
+            
+            if title_elem is None or summary_elem is None:
+                return None
+            
+            title = ' '.join(title_elem.text.split())
+            abstract = ' '.join(summary_elem.text.split())
+            
+            authors_formatted = ", ".join([name.split()[-1] for name in authors[:3]])
+            if len(authors) > 3:
+                authors_formatted += " et al"
+            
+            link = f"https://arxiv.org/abs/{arxiv_id}"
+            
+            return {
+                "title": title,
+                "link": link,
+                "description": abstract,
+                "authors": authors_formatted
+            }
+        except Exception as e:
+            print(f"Error fetching arXiv paper {arxiv_id}: {e}")
+            return None
+
     def update_archive(self, feed: Dict, archive_file: str = "combined_econ_ai.json") -> tuple:
         """Update archive with new entries"""
         try:
@@ -200,6 +247,33 @@ class ArxivBot:
                 json.dump(new_archive, f)
 
         return feed, archive
+
+    def test_post(self, arxiv_id: str, archive_file: str = "combined_econ_ai.json"):
+        """Post a specific paper by arXiv ID and add to archive"""
+        print(f"Test mode: Fetching and posting arXiv paper {arxiv_id}")
+        
+        paper = self.fetch_arxiv_paper(arxiv_id)
+        if paper is None:
+            print(f"Failed to fetch paper {arxiv_id}")
+            return
+        
+        try:
+            with open(archive_file, "r") as f:
+                archive = json.load(f)
+        except FileNotFoundError:
+            archive = {}
+        
+        if paper["link"] in archive:
+            print(f"Paper {arxiv_id} already in archive, skipping post.")
+        else:
+            print(f"Posting: {paper['title']}")
+            self.create_post(paper["title"], paper["link"], paper["description"], paper["authors"])
+            print("Post successful!")
+        
+        archive[paper["link"]] = paper
+        with open(archive_file, "w") as f:
+            json.dump(archive, f)
+        print(f"Added {arxiv_id} to archive.")
 
     def run(self):
         """Main bot loop"""
@@ -225,7 +299,13 @@ def main():
     import os
 
     bot = ArxivBot(os.environ["BSKYBOT"], os.environ["BSKYPWD"])
-    bot.run()
+    
+    test_arxiv_id = os.environ.get("TEST_ARXIV_ID", "").strip()
+    
+    if test_arxiv_id:
+        bot.test_post(test_arxiv_id)
+    else:
+        bot.run()
 
 
 if __name__ == "__main__":
