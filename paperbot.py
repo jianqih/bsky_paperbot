@@ -106,10 +106,43 @@ class ArxivBot:
         """Generate a formatted PNG image of the paper abstract using Typst"""
         return self._render_with_typst(title, abstract, authors)
 
+    def _extract_summary(self, abstract: str, max_length: int) -> str:
+        """Extract a short summary from the abstract, truncating cleanly on sentence or word boundary"""
+        if len(abstract) <= max_length:
+            return abstract
+        
+        # Try to truncate on sentence boundary first
+        sentences = re.split(r'(?<=[.!?])\s+', abstract)
+        summary = ""
+        for sentence in sentences:
+            if len(summary) + len(sentence) + 1 <= max_length:
+                summary += sentence + " "
+            else:
+                break
+        
+        summary = summary.strip()
+        
+        # If we got at least one sentence, return it
+        if summary and len(summary) >= 50:
+            return summary
+        
+        # Otherwise, truncate on word boundary
+        truncated = abstract[:max_length].rsplit(' ', 1)[0]
+        return truncated + "..."
+
     def create_post(self, title: str, link: str, description: str, authors: str):
         """Create a Bluesky post with paper details and abstract image"""
-        # Shortened post text (abstract will be in image)
-        post_text = f"📈🤖\n{title}\nBy {authors}\n"
+        # Build post text with summary
+        # Bluesky limit is 300 chars including the "arXiv" link label
+        base_text = f"📈🤖\n{title}\nBy {authors}\n"
+        link_label_length = len("arXiv")  # The visible link text
+        
+        # Calculate remaining space for summary
+        # Reserve some buffer for newlines and formatting
+        max_summary_length = 300 - len(base_text) - link_label_length - 2  # 2 for "\n\n"
+        
+        summary = self._extract_summary(description, max_summary_length)
+        post_text = f"{base_text}\n{summary}"
 
         # Generate abstract image
         image_data = self.create_abstract_image(title, description, authors)
