@@ -1,13 +1,38 @@
 # bsky_paperbot
 
-sourcecode for paper poster bot. Bot on bluesky that pings arxiv rss feeds and posts them on bluesky. Querier + archiver may be of independent interest.
+Bluesky bot that posts economics papers about AI from multiple sources:
+- **arXiv** economics RSS feeds (filtered by AI keywords)
+- **NBER** working papers (filtered by AI keywords)
+- Future: SSRN (requires API credentials)
 
-## make your own bsky bot 
+## Features
 
-+ fork this repository
-+ create a bluesky account 
-+ get a bluesky password / username, and set them in `Settings > Secrets and Variables > BSKYBOT, BSKYPWD`
-+ use different RSS feeds, or do something else
+- **Multi-source aggregation**: Fetches from arXiv and NBER RSS feeds
+- **AI keyword filtering**: Only posts papers related to AI (artificial intelligence, machine learning, LLMs, etc.)
+- **Cross-source deduplication**: Prevents posting the same paper twice if it appears on multiple sources
+- **First-run protection**: Archives historical papers on first run without posting (prevents flood)
+- **Source labeling**: Posts identify whether paper is from arXiv, NBER, etc.
+
+## Make Your Own Bot
+
++ Fork this repository
++ Create a Bluesky account 
++ Get a Bluesky password / username, and set them in `Settings > Secrets and Variables > BSKYBOT, BSKYPWD`
++ Customize sources or keywords as needed
+
+## Testing
+
+Test the bot without posting to Bluesky:
+
+```bash
+DRY_RUN=1 python3 paperbot.py
+```
+
+Run the full test suite:
+
+```bash
+python3 test_bot.py
+```
 
 ### Abstract Image Rendering
 
