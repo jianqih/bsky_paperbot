@@ -380,11 +380,30 @@ class PaperBot:
         
         return result
     
-    def update_archive(self, feed: Dict, archive_file: str = "combined_econ_ai.json") -> Tuple[Dict, Dict, bool]:
+    def _infer_source_from_link(self, link: str, paper_id: str = None) -> str:
+        """Infer source from link or paper_id when source field is missing"""
+        if paper_id:
+            if paper_id.startswith('arxiv:'):
+                return 'arXiv'
+            elif paper_id.startswith('nber:'):
+                return 'NBER'
+            elif paper_id.startswith('ssrn:'):
+                return 'SSRN'
+        
+        if 'arxiv.org' in link:
+            return 'arXiv'
+        elif 'nber.org' in link:
+            return 'NBER'
+        elif 'ssrn.com' in link:
+            return 'SSRN'
+        
+        return 'unknown'
+    
+    def update_archive(self, feed: Dict, archive_file: str = "combined_econ_ai.json") -> Tuple[Dict, Dict, set]:
         """Update archive with new entries
         
         Returns:
-            tuple: (feed, archive, is_first_run_for_any_source)
+            tuple: (feed, archive, sources_first_seen_this_run)
         """
         try:
             with open(archive_file, "r") as f:
@@ -392,21 +411,26 @@ class PaperBot:
         except FileNotFoundError:
             archive = {}
 
-        # Track which sources have been seen before
+        # Track which sources have been seen in archive (infer from links if needed)
         sources_in_archive = set()
-        for paper in archive.values():
-            if isinstance(paper, dict) and 'source' in paper:
-                sources_in_archive.add(paper['source'])
+        for link, paper in archive.items():
+            if isinstance(paper, dict):
+                source = paper.get('source')
+                if not source:
+                    # Infer from link or paper_id for old entries
+                    source = self._infer_source_from_link(link, paper.get('paper_id'))
+                sources_in_archive.add(source)
         
-        # Check if any papers in feed are from new sources
+        # Track sources in current feed
         sources_in_feed = set()
         for paper in feed.values():
-            if isinstance(paper, dict) and 'source' in paper:
-                sources_in_feed.add(paper['source'])
+            if isinstance(paper, dict):
+                sources_in_feed.add(paper.get('source', 'unknown'))
         
-        new_sources = sources_in_feed - sources_in_archive
-        is_first_run_for_new_source = len(new_sources) > 0 and len(archive) == 0
+        # Find sources appearing for the first time
+        sources_first_seen = sources_in_feed - sources_in_archive
         
+        # Update archive with new entries
         new_archive = archive.copy()
         for k, v in feed.items():
             if k not in archive:
@@ -416,7 +440,7 @@ class PaperBot:
             with open(archive_file, "w") as f:
                 json.dump(new_archive, f, indent=2)
 
-        return feed, archive, is_first_run_for_new_source
+        return feed, archive, sources_first_seen
 
     def test_post(self, arxiv_id: str, archive_file: str = "combined_econ_ai.json"):
         """Post a specific paper by arXiv ID and add to archive"""
@@ -467,18 +491,37 @@ class PaperBot:
         combined_feed = self._deduplicate_papers([arxiv_feed, nber_feed])
         print(f"  After deduplication: {len(combined_feed)} unique papers")
         
-        # Update archive
-        feed, archive, is_first_run = self.update_archive(combined_feed)
+        # Update archive and get sources seen for first time
+        feed, archive, sources_first_seen = self.update_archive(combined_feed)
         
-        if is_first_run:
+        # If this is completely first run (empty archive), don't post anything
+        if len(archive) == 0:
             print(f"First run: archived {len(feed)} AI-related papers. No posts made.")
             return
         
-        # Post new papers
+        # Report on new sources
+        if sources_first_seen:
+            sources_list = ", ".join(sorted(sources_first_seen))
+            first_seen_count = sum(1 for v in feed.values() if k not in archive and v.get('source') in sources_first_seen for k in [None])
+            # Count papers from new sources
+            new_source_papers = []
+            for k, v in feed.items():
+                if k not in archive and v.get('source') in sources_first_seen:
+                    new_source_papers.append(k)
+            if new_source_papers:
+                print(f"New source(s) detected: {sources_list}")
+                print(f"  Archived {len(new_source_papers)} papers from new source(s), not posting (first-run protection)")
+        
+        # Post new papers, but skip papers from sources we're seeing for the first time
         new_posts = 0
         for k, v in feed.items():
             if k not in archive:
                 source = v.get('source', 'arXiv')
+                
+                # Skip papers from sources being seen for the first time
+                if source in sources_first_seen:
+                    continue
+                
                 print(f"Posting from {source}: {v['title'][:60]}...")
                 self.create_post(v["title"], v["link"], v["description"], v["authors"], source)
                 if not self.dry_run:
