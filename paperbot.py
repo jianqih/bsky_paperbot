@@ -2,7 +2,7 @@ import json
 import random
 import re
 import time
-from typing import Dict, Optional
+from typing import Dict, Optional, List, Tuple
 import feedparser
 from atproto import Client, client_utils
 import shutil
@@ -12,12 +12,29 @@ import tempfile
 import os
 import xml.etree.ElementTree as ET
 import urllib.request
+from dataclasses import dataclass
+from datetime import datetime
 
 
-class ArxivBot:
-    def __init__(self, handle: str, password: str):
-        self.client = Client()
-        self.client.login(handle, password)
+@dataclass
+class Paper:
+    """Represents a paper from any source"""
+    title: str
+    link: str
+    description: str
+    authors: str
+    source: str  # 'arXiv', 'NBER', 'SSRN'
+    paper_id: str  # Unique identifier for deduplication
+    
+
+class PaperBot:
+    def __init__(self, handle: str, password: str, dry_run: bool = False):
+        self.dry_run = dry_run
+        if not dry_run:
+            self.client = Client()
+            self.client.login(handle, password)
+        else:
+            self.client = None
 
     def _render_with_typst(self, title: str, abstract: str, authors: str) -> bytes:
         """Render abstract image using Typst. Returns PNG bytes or raises exception."""
@@ -130,12 +147,13 @@ class ArxivBot:
         truncated = abstract[:max_length].rsplit(' ', 1)[0]
         return truncated + "..."
 
-    def create_post(self, title: str, link: str, description: str, authors: str):
+    def create_post(self, title: str, link: str, description: str, authors: str, source: str = "arXiv"):
         """Create a Bluesky post with paper details and abstract image"""
         # Build post text with summary
-        # Bluesky limit is 300 chars including the "arXiv" link label
+        # Bluesky limit is 300 chars including the source link label
         base_text = f"📈🤖\n{title}\nBy {authors}\n"
-        link_label_length = len("arXiv")  # The visible link text
+        link_label = source  # Use source name as link label
+        link_label_length = len(link_label)
         
         # Calculate remaining space for summary
         # Reserve some buffer for newlines and formatting
@@ -143,6 +161,12 @@ class ArxivBot:
         
         summary = self._extract_summary(description, max_summary_length)
         post_text = f"{base_text}\n{summary}"
+
+        if self.dry_run:
+            print(f"[DRY RUN] Would post: {title[:50]}... from {source}")
+            print(f"[DRY RUN] Link: {link}")
+            print(f"[DRY RUN] Post length: {len(post_text) + link_label_length}")
+            return
 
         # Generate abstract image
         image_data = self.create_abstract_image(title, description, authors)
@@ -162,7 +186,7 @@ class ArxivBot:
         }
 
         # Create and send post with image
-        post_builder = client_utils.TextBuilder().link("arXiv", link).text(post_text)
+        post_builder = client_utils.TextBuilder().link(link_label, link).text(post_text)
         self.client.send_post(post_builder, embed=embed)
 
     def _is_ai_related(self, text: str) -> bool:
@@ -174,7 +198,10 @@ class ArxivBot:
             r'artificial\s+intelligence',
             r'large\s+language\s+models?',
             r'\bllms?\b',
-            r'generative\s+ai'
+            r'generative\s+ai',
+            r'machine\s+learning',
+            r'deep\s+learning',
+            r'neural\s+network'
         ]
         
         for pattern in ai_patterns:
@@ -205,14 +232,64 @@ class ArxivBot:
             if not self._is_ai_related(combined_text):
                 continue
             
-            result[entry.link.strip()] = {
+            link = entry.link.strip()
+            # Extract arXiv ID from link
+            arxiv_id_match = re.search(r'arxiv\.org/abs/(\d+\.\d+)', link)
+            arxiv_id = arxiv_id_match.group(1) if arxiv_id_match else link
+            
+            result[link] = {
                 "title": title,
-                "link": entry.link.strip(),
+                "link": link,
                 "description": description,
                 "authors": ", ".join(
                     [name.split()[-1] for name in entry.author.split(", ")][:3]
                 )
                 + (" et al" if len(entry.author.split(", ")) > 3 else ""),
+                "source": "arXiv",
+                "paper_id": f"arxiv:{arxiv_id}"
+            }
+        
+        return result
+
+    def get_nber_feed(self) -> Dict:
+        """Fetch and parse NBER RSS feed, filtering for AI-related papers only"""
+        feed = feedparser.parse("https://www.nber.org/rss/new.xml")
+        result = {}
+        
+        for entry in feed.entries:
+            # Parse title and authors from NBER format: "Title -- by Author1, Author2"
+            full_title = entry.title.strip()
+            if ' -- by ' in full_title:
+                title, authors_str = full_title.rsplit(' -- by ', 1)
+            else:
+                title = full_title
+                authors_str = "Unknown"
+            
+            description = entry.summary.strip()
+            
+            # Filter for AI-related content
+            combined_text = f"{title} {description}"
+            if not self._is_ai_related(combined_text):
+                continue
+            
+            # Format authors (take last names of first 3)
+            author_list = [name.strip() for name in authors_str.split(',')]
+            authors = ", ".join([name.split()[-1] for name in author_list[:3]])
+            if len(author_list) > 3:
+                authors += " et al"
+            
+            # Extract NBER ID from link
+            link = entry.link.strip()
+            nber_id_match = re.search(r'/papers/(w\d+)', link)
+            nber_id = nber_id_match.group(1) if nber_id_match else link
+            
+            result[link] = {
+                "title": title,
+                "link": link,
+                "description": description,
+                "authors": authors,
+                "source": "NBER",
+                "paper_id": f"nber:{nber_id}"
             }
         
         return result
@@ -256,20 +333,104 @@ class ArxivBot:
                 "title": title,
                 "link": link,
                 "description": abstract,
-                "authors": authors_formatted
+                "authors": authors_formatted,
+                "source": "arXiv",
+                "paper_id": f"arxiv:{arxiv_id}"
             }
         except Exception as e:
             print(f"Error fetching arXiv paper {arxiv_id}: {e}")
             return None
 
-    def update_archive(self, feed: Dict, archive_file: str = "combined_econ_ai.json") -> tuple:
-        """Update archive with new entries"""
+    def _normalize_title(self, title: str) -> str:
+        """Normalize title for deduplication matching"""
+        # Remove extra whitespace, punctuation, and convert to lowercase
+        normalized = re.sub(r'[^\w\s]', '', title.lower())
+        normalized = ' '.join(normalized.split())
+        return normalized
+    
+    def _deduplicate_papers(self, feeds: List[Dict]) -> Dict:
+        """Deduplicate papers across multiple sources using multiple strategies"""
+        seen_titles = {}
+        seen_ids = {}
+        result = {}
+        
+        # Priority order: arXiv, NBER, SSRN (prefer sources with better metadata)
+        all_papers = []
+        for feed in feeds:
+            all_papers.extend(feed.items())
+        
+        for link, paper in all_papers:
+            paper_id = paper.get('paper_id', link)
+            title_normalized = self._normalize_title(paper['title'])
+            
+            # Check if we've seen this paper by ID
+            if paper_id in seen_ids:
+                continue
+            
+            # Check if we've seen this paper by normalized title
+            # (catches same paper posted to multiple sources)
+            if title_normalized in seen_titles:
+                # Keep the first source we saw (priority order)
+                continue
+            
+            # This is a new paper
+            seen_ids[paper_id] = True
+            seen_titles[title_normalized] = True
+            result[link] = paper
+        
+        return result
+    
+    def _infer_source_from_link(self, link: str, paper_id: str = None) -> str:
+        """Infer source from link or paper_id when source field is missing"""
+        if paper_id:
+            if paper_id.startswith('arxiv:'):
+                return 'arXiv'
+            elif paper_id.startswith('nber:'):
+                return 'NBER'
+            elif paper_id.startswith('ssrn:'):
+                return 'SSRN'
+        
+        if 'arxiv.org' in link:
+            return 'arXiv'
+        elif 'nber.org' in link:
+            return 'NBER'
+        elif 'ssrn.com' in link:
+            return 'SSRN'
+        
+        return 'unknown'
+    
+    def update_archive(self, feed: Dict, archive_file: str = "combined_econ_ai.json") -> Tuple[Dict, Dict, set]:
+        """Update archive with new entries
+        
+        Returns:
+            tuple: (feed, archive, sources_first_seen_this_run)
+        """
         try:
             with open(archive_file, "r") as f:
                 archive = json.load(f)
         except FileNotFoundError:
             archive = {}
 
+        # Track which sources have been seen in archive (infer from links if needed)
+        sources_in_archive = set()
+        for link, paper in archive.items():
+            if isinstance(paper, dict):
+                source = paper.get('source')
+                if not source:
+                    # Infer from link or paper_id for old entries
+                    source = self._infer_source_from_link(link, paper.get('paper_id'))
+                sources_in_archive.add(source)
+        
+        # Track sources in current feed
+        sources_in_feed = set()
+        for paper in feed.values():
+            if isinstance(paper, dict):
+                sources_in_feed.add(paper.get('source', 'unknown'))
+        
+        # Find sources appearing for the first time
+        sources_first_seen = sources_in_feed - sources_in_archive
+        
+        # Update archive with new entries
         new_archive = archive.copy()
         for k, v in feed.items():
             if k not in archive:
@@ -277,9 +438,9 @@ class ArxivBot:
 
         if len(new_archive) > len(archive):
             with open(archive_file, "w") as f:
-                json.dump(new_archive, f)
+                json.dump(new_archive, f, indent=2)
 
-        return feed, archive
+        return feed, archive, sources_first_seen
 
     def test_post(self, arxiv_id: str, archive_file: str = "combined_econ_ai.json"):
         """Post a specific paper by arXiv ID and add to archive"""
@@ -300,29 +461,71 @@ class ArxivBot:
             print(f"Paper {arxiv_id} already in archive, skipping post.")
         else:
             print(f"Posting: {paper['title']}")
-            self.create_post(paper["title"], paper["link"], paper["description"], paper["authors"])
+            source = paper.get('source', 'arXiv')
+            self.create_post(paper["title"], paper["link"], paper["description"], paper["authors"], source)
             print("Post successful!")
+        
+        # Add source info if not present
+        if 'source' not in paper:
+            paper['source'] = 'arXiv'
+        if 'paper_id' not in paper:
+            paper['paper_id'] = f"arxiv:{arxiv_id}"
         
         archive[paper["link"]] = paper
         with open(archive_file, "w") as f:
-            json.dump(archive, f)
+            json.dump(archive, f, indent=2)
         print(f"Added {arxiv_id} to archive.")
 
     def run(self):
-        """Main bot loop"""
-        feed, archive = self.update_archive(self.get_arxiv_feed())
-        new_posts = 0
+        """Main bot loop - fetch from all sources, deduplicate, and post"""
+        print("Fetching papers from all sources...")
         
-        is_first_run = len(archive) == 0
+        # Fetch from all sources
+        arxiv_feed = self.get_arxiv_feed()
+        print(f"  arXiv: found {len(arxiv_feed)} AI-related econ papers")
         
-        if is_first_run:
-            print(f"First run: archived {len(feed)} AI-related papers from econ feed. No posts made.")
+        nber_feed = self.get_nber_feed()
+        print(f"  NBER: found {len(nber_feed)} AI-related papers")
+        
+        # Deduplicate across sources
+        combined_feed = self._deduplicate_papers([arxiv_feed, nber_feed])
+        print(f"  After deduplication: {len(combined_feed)} unique papers")
+        
+        # Update archive and get sources seen for first time
+        feed, archive, sources_first_seen = self.update_archive(combined_feed)
+        
+        # If this is completely first run (empty archive), don't post anything
+        if len(archive) == 0:
+            print(f"First run: archived {len(feed)} AI-related papers. No posts made.")
             return
-
+        
+        # Report on new sources
+        if sources_first_seen:
+            sources_list = ", ".join(sorted(sources_first_seen))
+            first_seen_count = sum(1 for v in feed.values() if k not in archive and v.get('source') in sources_first_seen for k in [None])
+            # Count papers from new sources
+            new_source_papers = []
+            for k, v in feed.items():
+                if k not in archive and v.get('source') in sources_first_seen:
+                    new_source_papers.append(k)
+            if new_source_papers:
+                print(f"New source(s) detected: {sources_list}")
+                print(f"  Archived {len(new_source_papers)} papers from new source(s), not posting (first-run protection)")
+        
+        # Post new papers, but skip papers from sources we're seeing for the first time
+        new_posts = 0
         for k, v in feed.items():
             if k not in archive:
-                self.create_post(v["title"], v["link"], v["description"], v["authors"])
-                time.sleep(random.randint(60, 300))
+                source = v.get('source', 'arXiv')
+                
+                # Skip papers from sources being seen for the first time
+                if source in sources_first_seen:
+                    continue
+                
+                print(f"Posting from {source}: {v['title'][:60]}...")
+                self.create_post(v["title"], v["link"], v["description"], v["authors"], source)
+                if not self.dry_run:
+                    time.sleep(random.randint(60, 300))
                 new_posts += 1
         
         print(f"Posted {new_posts} new papers.")
@@ -331,7 +534,17 @@ class ArxivBot:
 def main():
     import os
 
-    bot = ArxivBot(os.environ["BSKYBOT"], os.environ["BSKYPWD"])
+    # Check for dry-run mode
+    dry_run = os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes")
+    
+    # In dry-run mode, we don't need Bluesky credentials
+    if dry_run:
+        print("=" * 60)
+        print("DRY RUN MODE - No posts will be made to Bluesky")
+        print("=" * 60)
+        bot = PaperBot("", "", dry_run=True)
+    else:
+        bot = PaperBot(os.environ["BSKYBOT"], os.environ["BSKYPWD"])
     
     test_arxiv_id = os.environ.get("TEST_ARXIV_ID", "").strip()
     
