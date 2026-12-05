@@ -502,7 +502,6 @@ class PaperBot:
         # Report on new sources
         if sources_first_seen:
             sources_list = ", ".join(sorted(sources_first_seen))
-            first_seen_count = sum(1 for v in feed.values() if k not in archive and v.get('source') in sources_first_seen for k in [None])
             # Count papers from new sources
             new_source_papers = []
             for k, v in feed.items():
