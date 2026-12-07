@@ -28,5 +28,37 @@
     "authors": "Gorodnichenko, Heil",
     "source": "NBER",
     "paper_id": "nber:w36084"
+  },
+  "https://arxiv.org/abs/2612.06569": {
+    "title": "Inconsistency of Deep Random Forests",
+    "link": "https://arxiv.org/abs/2612.06569",
+    "description": "We establish inconsistency of deep random forest estimators with fixed node-size parameters under mild conditions, regardless of how many trees are averaged. The variance of these estimators can be bounded away from zero uniformly over the sample size and the number of trees. We then show that double machine learning estimators, like the augmented inverse probability weighting estimator, using deep random forests may remain consistent when constructed carefully. However, standard confidence intervals may severely undercover because they ignore nonnegligible uncertainty from training the deep random forests.",
+    "authors": "Chetverikov, Shaikh, Wilhelm",
+    "source": "arXiv",
+    "paper_id": "arxiv:2612.06569"
+  },
+  "https://www.nber.org/papers/w35995#fromrss": {
+    "title": "The Innovation Engel Curve",
+    "link": "https://www.nber.org/papers/w35995#fromrss",
+    "description": "Linking U.S. household purchases to firms\u2019 sales and patent records, we find that firms deriving a disproportionate share of their revenue from affluent households are less innovation-intensive than firms serving broader markets. We incorporate this pattern into a general equilibrium model to quantify how income concentration affects growth and welfare. When AI raises research productivity but concentrates income gains at the top, weaker demand for mass-market products can offset or reverse the growth gains from higher research productivity. Even when growth and aggregate welfare rise, households outside the top group can be worse off.",
+    "authors": "Carvalho, Jaimovich, Rebelo",
+    "source": "NBER",
+    "paper_id": "nber:w35995"
+  },
+  "https://www.nber.org/papers/w36089#fromrss": {
+    "title": "Structural Macroeconomics with AI Agents",
+    "link": "https://www.nber.org/papers/w36089#fromrss",
+    "description": "We propose a method for estimating and simulating dynamic structural models in which the rational-expectations decision rule is replaced by the forward pass of a pre-trained large language model. We consider a calibrated two-asset life-cycle model of consumption and saving with unemployment risk. We hold the economic environment and estimation targets strictly fixed, while replacing the optimizing policy of a rational household with that of a frozen, pre-trained language model, which we call an AI agent. We benchmark the resulting estimation against the model\u2019s rational-expectations solution. Frontier language models match standard life-cycle and cross-sectional untargeted moments, while jointly reproducing a set of empirical consumption puzzles that the rational benchmark misses. These include the spending cliff at unemployment-benefit exhaustion, large marginal propensities to consume out of large windfalls, excess sensitivity to anticipated payments, source-dependence of consumption behavior, and widespread pre-retirement withdrawals from retirement accounts. We show that AI agents are able to match these empirical regularities simultaneously in a single calibrated economy disciplined only by static balance-sheet moments, with no parameters or prompts fit to any of the spending responses. We apply the model to evaluate counterfactual reforms to the design of social insurance, a setting where the rational model\u2019s poor empirical fit to the governing empirical moments limits its applicability.",
+    "authors": "Coppola, Schaab",
+    "source": "NBER",
+    "paper_id": "nber:w36089"
+  },
+  "https://www.nber.org/papers/w36094#fromrss": {
+    "title": "Unafraid and Underpaid: Occupational Choice When Workers Disagree About AI",
+    "link": "https://www.nber.org/papers/w36094#fromrss",
+    "description": "Training for an occupation pays off only if AI does not take its work first. We extend Mincer's occupational choice model so that AI takes an occupation's premium at a rate rising with its pay, and workers may misjudge AI's pace. Workers who share an underestimate of AI accept less pay, leaving them underpaid, slowing automation, and keeping open occupations that would otherwise close, while overestimation can have the opposite effects. When workers disagree, the most optimistic train, choosing the most exposed occupations, so pay can reflect underestimation even where fear is widespread. Pay reveals entrants' relative beliefs; only realised losses reveal whether they underestimate AI.",
+    "authors": "Gans, Landry",
+    "source": "NBER",
+    "paper_id": "nber:w36094"
   }
 }
