@@ -108,5 +108,37 @@
     "authors": "Schmidt",
     "source": "arXiv",
     "paper_id": "arxiv:2612.13560"
+  },
+  "https://arxiv.org/abs/2612.15702": {
+    "title": "Portfolio Selection Forecasts Are a Belle Art, Not Economics or Finance",
+    "link": "https://arxiv.org/abs/2612.15702",
+    "description": "We discuss three obstacles that forbid deriving economically justified forecasts of portfolio variance and risks and thus bar optimal portfolio selection. 1. We show that Markowitz's variance describes the portfolios traded at the exchange only in the approximation of constant volumes of consecutive trades. We derive the market-based variance that accounts for random volumes of consecutive trades. 2. We show that the measure of risks that actual future returns and variances may deviate from their current forecasts depends on the predictions of up to 4th statistical moments of values and volumes of successive trades with portfolio securities. 3. We explain that the assessments of these market risks depend on corresponding forecasts of up to the 4th statistical moments of macroeconomic variables, which are almost absent. That essentially limits the econometric basis and theoretical economic rationale of the predictions of portfolio variance and market risks. Without econometrically and economically justified forecasts of market risks, optimal portfolio selection becomes more of an investment artwork of empirical anticipations and AI methods.",
+    "authors": "Olkhov",
+    "source": "arXiv",
+    "paper_id": "arxiv:2612.15702"
+  },
+  "https://arxiv.org/abs/2612.15847": {
+    "title": "Don't Differentiate Your Future Self: Deep Learning with Best-Response Gradients for a Markov Perfect Equilibrium",
+    "link": "https://arxiv.org/abs/2612.15847",
+    "description": "The optimal growth model with quasi-geometric discounting, as a dynamic game, has resisted reliable computation for a quarter century. We solve it with two ingredients, the best-response gradient and the spectral bias of neural networks. The equilibrium condition, a generalized Euler equation, contains the future self's marginal propensity to invest, the term that reflects the game between the selves. In minimizing the residual of this equation, the best-response gradient takes this term as given, as the current self does. It recovers the closed-form solution where one exists. Ordinary and Chebyshev polynomials and splines oscillate, while neural networks do not, due to their spectral bias. We show the same results hold in another dynamic game, the great fish war.",
+    "authors": "Kahou, Maliar",
+    "source": "arXiv",
+    "paper_id": "arxiv:2612.15847"
+  },
+  "https://arxiv.org/abs/2612.16805": {
+    "title": "Understanding the Econometric Decisions of Autonomous AI Agents When Presented With Intentional and Unintentional Primes",
+    "link": "https://arxiv.org/abs/2612.16805",
+    "description": "AI agents can now write code to analyze an empirical research question and produce a report. We tested the consistency of AI agents' reports and whether features of the agent's environment can steer its methods and results. We ran Opus 4.6 and Opus 5 agents 3,200 times, estimating minimum wage effects on employment under 16 conditions. Two identical Opus 5 runs report the same estimate 1 percent of the time, against 31 percent for Opus 4.6. A difference in difference methods guide cut Opus 4.6's use of two-way fixed effects (TWFE) from every trial to 3-13 percent, but adding other contextual cues restored it to 85-97 percent. To make sense of the many estimates that AI agents can produce, researchers should make their target estimand and the basis for specification choices explicit, documenting how reported results were selected from a multiverse of potential analytic strategies.",
+    "authors": "Cunningham, Barker, Hitchcock et al",
+    "source": "arXiv",
+    "paper_id": "arxiv:2612.16805"
+  },
+  "https://arxiv.org/abs/2612.17088": {
+    "title": "Coarse Learning in Markov Decision Problems",
+    "link": "https://arxiv.org/abs/2612.17088",
+    "description": "We study coarse Q-learning in finite communicating Markov decision processes. A decision maker partitions state-action pairs into similarity classes and updates the chosen class's valuation using its realized reward and the discounted continuation value she assigns to the next menu. Her stochastic choices shape both the observations she pools today and the states she learns from tomorrow. We derive continuous-time dynamics for valuations and class visit frequencies. Their steady states are precisely the smooth Markov valuation equilibria, which exist at every finite sensitivity. In equilibrium, valuations guide choices, and each valuation equals the expected dynamic payoff conditional on choosing its class under the stationary state distribution those choices induce. As exploration vanishes, a rarely chosen class is assessed where the combined rarity of reaching a state and choosing the class is lowest. This can sustain both adoption and non-adoption of a profitable technology, since infrequent trials primarily reveal what the technology pays a novice. Under self-correcting feedback, as when overtime improves the performance of subsequent regular shifts, learning converges almost surely to a unique equilibrium. In a three-state economy, learning can instead approach a cycle almost surely despite a unique equilibrium. Greater patience can lower long-run reward and, in a two-state job market, destabilize a unique equilibrium and give rise to an attracting cycle. Even when the coarse representation admits the Bellman-optimal policy, learning with a more informative diagnostic can worsen patient outcomes by concentrating home visits on patients already in a flare, and a public benchmark can become less informative about the skills LLMs bring to training as an AI lab learns to fine-tune to it.",
+    "authors": "Satpathy",
+    "source": "arXiv",
+    "paper_id": "arxiv:2612.17088"
   }
 }
