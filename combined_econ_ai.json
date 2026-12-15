@@ -140,5 +140,29 @@
     "authors": "Satpathy",
     "source": "arXiv",
     "paper_id": "arxiv:2612.17088"
+  },
+  "https://arxiv.org/abs/2612.19340": {
+    "title": "The Missing Response Rule: How AI Informed Traders Misjudge Their Own Price Impact",
+    "link": "https://arxiv.org/abs/2612.19340",
+    "description": "An informed trader earns its information rent only if it understands how its own orders move the price. In Kyle (1985) that impact exists because the market maker reads order flow as a signal. We place reasoning language models in the insider's role and separate three steps that equilibrium analysis takes together: recognising that the market maker infers from orders, computing the price impact this implies, and choosing the optimal order given it. Given the impact coefficients, the model solves the four-round problem exactly or plays the exact myopic rule. Told only that a Bayesian market maker prices order flow, it predicts that its own order will not move the price, and a fifth to a third of its orders exceed five times its advantage. In five pre-registered experiments, one sentence describing how the market maker expects informed orders to vary with the value restores the predicted impact and removes most extreme orders; stating that the pricing rule is fixed has no effect. Given the market maker's belief in numbers, the model computes the exact impact and best-responds, whatever share of the impact is informational. The failure is in the first step. In theory this is the step that matters: in Kyle's market, cursedness and information projection leave the insider's order unchanged, while a trader who expects no inference over-trades without bound. With a mechanical friction, such a trader has a unique equilibrium, can lose money despite perfect information, and is separated from an overconfident trader by the composition of price impact.",
+    "authors": "Li",
+    "source": "arXiv",
+    "paper_id": "arxiv:2612.19340"
+  },
+  "https://arxiv.org/abs/2612.19578": {
+    "title": "Joint Mechanism and Information Design: Information, Incentives, and Economic Coordination",
+    "link": "https://arxiv.org/abs/2612.19578",
+    "description": "Economic coordination involves three interdependent dimensions: knowledge, incentives, and economic organization. Integrating insights from Hayek, Hurwicz, Coase, and Williamson, we study joint mechanism and information design with hidden information, screening, hidden actions, private learning, partial verification, endogenous information-production technology, and disclosure. Guided by structural invariance and genuine implementation, we examine which established theoretical results survive, which change and why, and what new economic relationships emerge. We establish a revelation principle and characterize joint incentives through choice obedience and global integral monotonicity. Under additional conditions, we obtain choice first-order conditions and a reporting envelope with a verification wedge; under quasilinearity and regularity, we derive verification-adjusted virtual surplus. The epistemic and incentive values of information need not coincide; institutional value ordering follows from replication of contractual information across truthful and jointly deviating paths. Information technology and disclosure share a common payoff-and-incentive valuation, but independent information production can limit the applicability of convex optimization, whereas finite conditional disclosure retains its linear-programming structure. We identify when institutional instruments can substitute for one another and when selective disclosure has independent economic value. Applications to AI oversight, fund ratings, and procurement reveal new relationships among information, implementation costs, and economic allocation. Joint design thus deepens our understanding of economic coordination and provides a theoretical foundation for more effective institutions.",
+    "authors": "Tian",
+    "source": "arXiv",
+    "paper_id": "arxiv:2612.19578"
+  },
+  "https://arxiv.org/abs/2612.19770": {
+    "title": "Robust Advice from Artificial Intelligence",
+    "link": "https://arxiv.org/abs/2612.19770",
+    "description": "We study how privately informed experts use AI advice. We model AI as a certified but under-specified recommender system: a black box with a minimum performance guarantee. Experts maximize worst-case expected payoffs using their private signals and AI advice. We characterize when they ignore AI, combine its advice with their signals, or delegate to it. Recasting this problem as a choice of reliance on AI, we derive optimal robust strategies and identify the best/worst expert matches. Equally-skilled experts can obtain different guaranteed gains from the same AI, so separate human and AI benchmarks need not predict their combined performance.",
+    "authors": "Alonso, Gan, Hu",
+    "source": "arXiv",
+    "paper_id": "arxiv:2612.19770"
   }
 }
