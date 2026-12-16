@@ -180,5 +180,45 @@
     "authors": "Abi-Rafeh, Aimard, Chen et al",
     "source": "arXiv",
     "paper_id": "arxiv:2612.24667"
+  },
+  "https://www.nber.org/papers/w36114#fromrss": {
+    "title": "How Do Venture Capitalists Make Decisions? Ten Years Later",
+    "link": "https://www.nber.org/papers/w36114#fromrss",
+    "description": "We survey 1,234 institutional venture capitalists (VCs) at 1,076 firms in 2026 and compare their answers to those of the 885 institutional VCs at 681 firms we surveyed in 2016. Using the framework in Kaplan and Str\u00f6mberg (2001), we examine how VCs\u2019 practices in pre-investment screening, structuring investments, and post-investment monitoring and advising have changed. Of the 61 comparable outcomes examined across the two surveys, 30 changed significantly, with some VC practices changing substantially since 2016. VCs close deals faster, perform less due diligence, target smaller ownership stakes, are more founder-friendly on control rights but less flexible on redemption rights, and engage less in post-investment value-add. Most of these changes also occur within the firms that answered both surveys. At the same time, core findings from 2016 remain unchanged: VCs see the management team as more important than business-related characteristics, rate deal selection as the most important source of value, and rarely use discounted cash flow techniques. We also document VCs\u2019 use of artificial intelligence, their views on AI startup valuations, and the importance of secondary exits.",
+    "authors": "Gompers, Gornall, Kaplan et al",
+    "source": "NBER",
+    "paper_id": "nber:w36114"
+  },
+  "https://www.nber.org/papers/w36129#fromrss": {
+    "title": "Forecast Information: A Practitioner\u2019s Guide to Incorporating AI Predictions Into Empirical Measurement",
+    "link": "https://www.nber.org/papers/w36129#fromrss",
+    "description": "Evaluating product changes using A/B tests, conjoint analyses, and quasi-experiments is time consuming, expensive, and often still leaves a meaningful margin for error. We develop a statistical framework for using auxiliary forecasts, such as those produced by agentic AI, to augment these empirical analyses. We characterize the optimal use of the forecasts, both in isolation and in combination with empirical estimates. To compare the value of different forecasting methodologies, we introduce forecast information as the fraction of the variation in the forecasts attributable to the underlying true values of the product changes, and provide a method for estimating it from a small set of population moments. We show that forecast information is a sufficient statistic for the value of the auxiliary forecasts in prediction and \u2014 under joint normality of true values and forecasts \u2014 in decision making, with higher forecast information implying greater value. We apply our framework to agentic AI forecasts of the impacts of over 1,500 product changes evaluated via A/B tests at Amazon. Forecast information increases with model capability and with access to in-context examples from other A/B tests. Augmenting A/B test estimates with forecasts from a higher-capability model given such examples improves prediction accuracy and decision making as much as increasing each A/B test\u2019s sample size by 38 percent and 37 percent, respectively.",
+    "authors": "Kessler, Taubinsky",
+    "source": "NBER",
+    "paper_id": "nber:w36129"
+  },
+  "https://www.nber.org/papers/w36136#fromrss": {
+    "title": "A Theory of Partial Automation: Will Jobs be Commoditized or Winner-Take-All?",
+    "link": "https://www.nber.org/papers/w36136#fromrss",
+    "description": "AI can automate some components of a job but not all, leaving workers to decide what to delegate. We develop a theory of partial automation. Who wins depends not on how much of a job is automated but on which components are. Automating core components, where the return to job-specific skill is steepest, brings commoditization, as wages compress and top incumbents lose. Automating peripheral components brings winner-takes-all, as wages disperse and top incumbents gain. Using large language models to measure the coreness and automation exposure of O*NET tasks, we find support for the theory in 1980--2020 and forecast AI's effects.",
+    "authors": "Fan, Restrepo",
+    "source": "NBER",
+    "paper_id": "nber:w36136"
+  },
+  "https://www.nber.org/papers/w36143#fromrss": {
+    "title": "Finance and the Politics of Corporate Externalities",
+    "link": "https://www.nber.org/papers/w36143#fromrss",
+    "description": "Can financial markets help address corporate externalities when the rules under which firms operate are themselves shaped by politics? Much of the finance literature studies how investors influence corporate externalities through capital allocation and corporate governance, taking these rules as given. However, regulation itself can respond to investors\u2019 actions and citizens\u2019 financial holdings. Differences in whose preferences are represented in corporate and political decision-making can provoke political opposition to investor action, while the global reach of finance can create tensions with local political interests. This paper discusses several directions for future research arising from these interactions between finance and politics, with applications to climate change, artificial intelligence, financial stability, and other corporate externalities.",
+    "authors": "Malenko",
+    "source": "NBER",
+    "paper_id": "nber:w36143"
+  },
+  "https://www.nber.org/papers/w36146#fromrss": {
+    "title": "The Effects of Teacher-Facing Generative AI: National K-12 Evidence",
+    "link": "https://www.nber.org/papers/w36146#fromrss",
+    "description": "Generative artificial intelligence (AI) is rapidly reshaping schools and education markets, but its effects on student learning remain uncertain. We provide the first nationwide evidence on the effects of school district adoption of teacher-facing AI platforms on student achievement. Using newly collected procurement records linked to school-level achievement, we estimate impacts relying on variation in adoption timing in a staggered difference-indifferences framework. We find that district adoption increases achievement in both mathematics and English language arts, with gains reaching 0.066 standard deviations two years after adoption. The gains are largest in middle schools, where the estimated effect is 0.136 standard deviations after two years. An original survey of principals reveals greater teacher AI use in adopting districts, and administrative data from a leading teacher-facing platform show sharp increases in teacher activity following adoption. To explore mechanisms driving achievement gains, our analysis of the survey and platform records reveals two main findings. First, principals in adopting districts report more differentiated or small-group instruction, while the platform records show that teachers frequently use AI to tailor instructional materials to particular student needs. Second, adopting districts also report greater availability of AI-related training and professional development. In line with this finding, schools reporting more differentiation and stronger professional development tend to have larger achievement gains. Importantly, the achievement impacts we document are large relative to annual platform license costs, which are typically only a few dollars per student. More broadly, our findings demonstrate that generative AI can improve student learning by supporting teachers, even as concerns about the consequences of student-facing AI have prompted growing restrictions on its use in schools.",
+    "authors": "Campos, Chyn, Lee et al",
+    "source": "NBER",
+    "paper_id": "nber:w36146"
   }
 }
