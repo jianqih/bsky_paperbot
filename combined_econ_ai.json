@@ -164,5 +164,21 @@
     "authors": "Alonso, Gan, Hu",
     "source": "arXiv",
     "paper_id": "arxiv:2612.19770"
+  },
+  "https://arxiv.org/abs/2612.24388": {
+    "title": "AI Booms or AI Bubbles: Uncertainty about Who Gains from AI",
+    "link": "https://arxiv.org/abs/2612.24388",
+    "description": "Are rising AI stock prices a boom or a bubble? AI is widely regarded as a general-purpose technology, like the steam engine, electricity and information technology, with spreading effects on the entire economy. We construct a dynamic general-equilibrium model of innovation in which it is uncertain who will gain from AI---workers, or capital, in particular the entrepreneurs who create technology---and whether AI replaces or complements labor. We show that, under such uncertainty, the stock price necessarily contains a bubble so long as innovation continues: under certain conditions, the equilibrium is globally unique. As Greenspan (2002) famously remarked, one cannot tell for sure whether there is a bubble until it bursts. Our result implies that, as long as no one can tell whether AI will bring a boom or a bubble, the stock price already contains a bubble. Moreover, the bubble cannot move entirely to other assets: if it did, innovation and economic growth would stop, which would make the emergence of bubbles impossible in the first place. Even an AI boom does not guarantee an economy free of bubbles: if AI replaces labor and capital keeps gaining, land necessarily carries a bubble.",
+    "authors": "Hirano, Kishi",
+    "source": "arXiv",
+    "paper_id": "arxiv:2612.24388"
+  },
+  "https://arxiv.org/abs/2612.24667": {
+    "title": "Useful, Ubiquitous, Uneven: Findings from Google's AI & Economy ATLAS 2.0",
+    "link": "https://arxiv.org/abs/2612.24667",
+    "description": "This paper presents Google's AI & Economy ATLAS 2.0 (Activity, Task, Landscape, and Adoption Study). Using privacy-preserving methods, we analyze 60 million de-identified interactions, four times the scale of ATLAS 1.0, from the Gemini App, Google AI Mode, and Gemini API across 151 countries. We find that AI diffusion remains broad but shallow: at work, AI touches most jobs, but rarely most of a job. Just 250 of 2,083 O*NET detailed work activities generate 73% of work-related AI usage. They appear in 78% of occupations, yet cover at least half of a job's activities in only 11% of jobs. Nine in ten consumer conversations happen outside work, with growing productive household use. We also present new findings on international and subnational diffusion, and on the use of AI for adult learning. Over 90% of cross-country differences in conversational AI usage per capita reflect weekly users per capita (AI reach), rather than conversations per user (AI depth). Controlling for Internet access reduces the AI reach gap between the top and bottom 20% of countries from 26x to 7x. Globally, young adults aged 18-34 adopt AI at twice the per capita rate of adults aged 45-64, and up to more than three times the rate in lower-adoption countries. Within the US and Europe, subnational gaps in AI reach are smaller: urban areas average 1.3 to 1.7x as many weekly users per capita as rural areas, and work-related AI usage mirrors local economic activity. Finally, over 70% of US adult learning and education queries involve self-directed learning rather than formal coursework, particularly around languages and history.",
+    "authors": "Abi-Rafeh, Aimard, Chen et al",
+    "source": "arXiv",
+    "paper_id": "arxiv:2612.24667"
   }
 }
