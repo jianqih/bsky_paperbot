@@ -220,5 +220,29 @@
     "authors": "Campos, Chyn, Lee et al",
     "source": "NBER",
     "paper_id": "nber:w36146"
+  },
+  "https://arxiv.org/abs/2612.25527": {
+    "title": "Local Average Causal Effects with Continuous Treatment and Instrument",
+    "link": "https://arxiv.org/abs/2612.25527",
+    "description": "In non-additive structural causal models with unobserved confounding, unweighted average causal effects are generally not nonparametrically identified even with valid instruments (Pearl, 2009). We show that when a continuous instrument $Z$ has a monotonic effect on a continuous treatment $D$, ratios of instrument derivatives of the reduced-form and first-stage regressions identify compliance-weighted average marginal causal effects---Local Average Causal Effects (LACE1 and LACE2)---providing a continuous analogue of Imbens and Angrist (1994) and Heckman and Vytlacil (1999) without additive outcome separability or scalar first-stage unobservables. LACE1 normalizes compliance by the population mean first-stage slope, whereas LACE2 normalizes within each instrument--covariate stratum before averaging across strata. For estimation with high-dimensional covariates, we develop two Debiased Machine Learning (DML) frameworks that avoid ill-posed inversion: a partially linear-in-basis model (Model PLB) delivering $\\sqrt{n}$-normal Wald inference and weak-instrument robust Anderson--Rubin confidence regions under standard DML rates, and fully nonparametric Automatic DML (Auto-DML) estimators for LACE1 and LACE2 whose $L^2$ derivative errors we control via a $k$-th order reverse Poincar\\'e inequality extending Chernozhukov et al. (2021b). In a US gasoline application, we estimate price elasticities using Model PLB and an $X$-only ForestRiesz learner; in a UK Engel-curve application, we compare PLB, penalized series, and smooth neural-network estimates across seven budget shares.",
+    "authors": "Chernozhukov, Fern\\'andez-Val, Newey et al",
+    "source": "arXiv",
+    "paper_id": "arxiv:2612.25527"
+  },
+  "https://arxiv.org/abs/2612.26455": {
+    "title": "Efficiency and Fairness in Cost Sharing: Resolving Moulin's Conjectures",
+    "link": "https://arxiv.org/abs/2612.26455",
+    "description": "How does technological curvature affect the efficiency and fairness of cost-sharing mechanisms? We resolve four conjectured comparisons and properties posed by Moulin (2008, 2010). For serial cost sharing, concave marginal cost guarantees at least the quadratic benchmark, whereas convex marginal cost guarantees at most that benchmark. For residual-star cost sharing, voluntary participation and ranking hold for every real power exponent greater than one and every population size of at least two. We also resolve the lower-bound question in Problem 11269(c) of the American Mathematical Monthly and strengthen ranking by a quantitative payment-gap inequality. An integral representation provides a common language for the two mechanisms. An appendix documents the AI-assisted proof development.",
+    "authors": "Egozcue",
+    "source": "arXiv",
+    "paper_id": "arxiv:2612.26455"
+  },
+  "https://arxiv.org/abs/2612.26473": {
+    "title": "Revealed Preference and Probabilistic Sophistication on General State Spaces: A Cumulative Dominance Approach",
+    "link": "https://arxiv.org/abs/2612.26473",
+    "description": "We characterize when incomplete revealed comparisons between simple acts on an arbitrary state space admit a probabilistically sophisticated weak-order rationalization. Beliefs are finitely additive, consequences are exogenously ordered, and strict first-order stochastic dominance is respected. The characterization combines cumulative dominance with a disjunctive form of Archimedean cancellation. It uses integer inequalities involving event indicators and does not require a preassigned qualitative probability order. Finite-subset rationalizability suffices on finite event algebras but not on general ones. On arbitrary algebras it instead guarantees an ordered-field-valued probabilistic rationalization. For finite data we give an exact exponential-time linear-programming and graph algorithm, polynomial for a fixed number of partition cells, and prove NP-completeness for abstract pairwise data with growing state and consequence sets, even for disjoint strict comparisons and at most four consequences per act. Finite data also admit a numerical rationalization whenever they admit an ordinal one. An appendix reconstructs the mathematical strategy and the scope of the AI-assisted verification.",
+    "authors": "Egozcue",
+    "source": "arXiv",
+    "paper_id": "arxiv:2612.26473"
   }
 }
