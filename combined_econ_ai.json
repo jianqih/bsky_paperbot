@@ -348,5 +348,21 @@
     "authors": "Alvarez, Buera, Trachter",
     "source": "NBER",
     "paper_id": "nber:w36166"
+  },
+  "https://arxiv.org/abs/2612.35564": {
+    "title": "What Interdisciplinarity Scores Hide: Decomposing Rao-Stirling Diversity and Its Association with Citations",
+    "link": "https://arxiv.org/abs/2612.35564",
+    "description": "Can a measure of interdisciplinarity hide the very differences it is meant to capture? We show that it can. We derive an exact additive decomposition of the Rao-Stirling diversity index for a two-type knowledge base into thematic diversity, methodological diversity, methodological-domain diversity, a distribution-interaction term and a cross-marginal diversity term. Because these components sum exactly to the aggregate, using the conventional index alone imposes an equality restriction on their associations with outcomes, and this restriction can be tested.\n  We apply the decomposition to 245,663 economics publications from 2009-2019, using LLM-assigned JEL codes to distinguish themes from methods, and reject this restriction. The overall picture hides meaningfully different patterns: thematic diversity is positively associated with citation visibility and accumulation and survives within-author and within-journal-year comparisons; methodological-domain diversity is negatively associated in baseline models, but not within authors, and weaker in high-citedness venues; and the association of methodological diversity depends on how visibility is defined, being null at an absolute threshold of ten citations and positive at field-year relative thresholds and among papers combining several methods. All components are associated with more novel and less conventional recombination. When publications are averaged over 853 universities in 24 countries, the restriction is again rejected, and within-country rankings based on the aggregate index depart substantially from rankings that weight each component by its publication-level association with citations.\n  These results suggest that single-number interdisciplinarity indicators can mask meaningfully different forms of knowledge integration and misrepresent their relationship with scholarly impact.",
+    "authors": "Abbonato, Guerzoni",
+    "source": "arXiv",
+    "paper_id": "arxiv:2612.35564"
+  },
+  "https://arxiv.org/abs/2612.37404": {
+    "title": "Sorting Out the Weakest Link: Demand Sorting and the Market Value of Jagged AI Capabilities",
+    "link": "https://arxiv.org/abs/2612.37404",
+    "description": "When attributes are complements in production, do markets penalise uneven products? AI models offer a natural test: their capabilities are jagged, agentic work is widely argued to be O-ring in component skills, and the industry ranks models by leaderboard averages. We show that when demand is matched to models task by task, through routing or specialised buyers, market valuation need not inherit the complementarity of production, and that buyers' routing and sellers' specialisation reinforce each other. Empirically, for models released through January 2026, markets do not value capabilities as O-rings: on each of four score scales, holding the mean fixed, the weakest component raises tool-use success in production but lowers prices. Across model families the weakest component carries a negative price premium, a contrast that also reflects how labs position and cost their product lines and that disappears within families. Application choices, which buyers make, independently reject Cobb-Douglas or stronger complementarity at about the 5% level (one-sided). The results hold up to measurement error, selection on unobservables and task-mix weights, using an estimator that does not manufacture curvature in simulated data; whether markets actively reward peaks remains unsettled. Entrants from challenger labs take usage on the skills where they are strong, chiefly agentic tool use. For measurement, an O-ring quality index would understate the decline in quality-adjusted inference prices by 9.8 percentage points a year (95% interval 4.5-14.2), whereas the equal-weight composite stays within about 1.2 points a year of every aggregator the data allow.",
+    "authors": "Zhang, Xu",
+    "source": "arXiv",
+    "paper_id": "arxiv:2612.37404"
   }
 }
