@@ -364,5 +364,45 @@
     "authors": "Zhang, Xu",
     "source": "arXiv",
     "paper_id": "arxiv:2612.37404"
+  },
+  "https://arxiv.org/abs/2612.38607": {
+    "title": "Adversarial Hiring",
+    "link": "https://arxiv.org/abs/2612.38607",
+    "description": "We study the labor market consequences of technologies that affect signals in hiring across two contrasting settings: applicant use of generative AI since 2023 and firm adoption of automated assessments in the 2010s. We model screening as a game in which technology choices alter the information environment and firms endogenously set screening policies. The model distinguishes signal-enhancing from signal-eroding technologies, and makes opposing predictions for their impacts on hiring. We test the model using a new panel linking hiring processes and outcomes for nearly 10,000 firms, comprising 12% of US employment. Tracking changes in workers' resumes over time, we find that AI erodes signal in text. For entry-level roles in occupations with few AI-proof signals, firms defend against signal erosion by hiring more through traditional channels like recruiters and referrals, relying more on experience and credentials, intensifying interviews, and reducing hiring. Conversely, when firms previously adopted automated assessments that enhanced signals, they expanded hiring and improved diversity on some dimensions. Our results offer a unified account of how technology has changed hiring across two eras--including explaining one-fifth of the relative slowdown in entry-level hiring since 2023--and show that technologies can worsen welfare in adversarial settings.",
+    "authors": "Ramani, Zhang",
+    "source": "arXiv",
+    "paper_id": "arxiv:2612.38607"
+  },
+  "https://arxiv.org/abs/2612.38654": {
+    "title": "Replications and specification range analyses with selectively blinded AI agents",
+    "link": "https://arxiv.org/abs/2612.38654",
+    "description": "Published scientific findings often reflect one of many defensible ways to analyse the same data. Reanalyses typically reveal the original findings to analysts, potentially influencing their analytical choices. Here we use AI agents to reanalyse 166 studies in the social and behavioural sciences, providing only the hypothesis and the data. In five separate sessions per study, agents first conducted the analysis they considered most appropriate (Neutral), then searched for evidence supporting (Pro) and contradicting (Contra) the hypothesis. At the 5% level, 92% of published results were significant, against 68% of Neutral and 96% of Pro analyses. At the 0.1% level, published and Neutral analyses yielded significant results similarly often (39% and 37%). Contra analyses overturned the statistical significance of nearly all published findings and yielded significant effects in the opposite direction in about one fifth. The range of results between Pro and Contra analyses increased with sample size. An independent AI evaluator, not given the articles, ranked Neutral analyses above published analyses. Providing agents with the original article shifted their estimates towards those published. Our findings suggest that conventional reanalyses may overstate analytical robustness and highlight the importance of blinding analysts to previously reported results.",
+    "authors": "Klotz, Kranz, Maier et al",
+    "source": "arXiv",
+    "paper_id": "arxiv:2612.38654"
+  },
+  "https://arxiv.org/abs/2612.38665": {
+    "title": "Generative AI in diplomacy: Evidence from the United Nations",
+    "link": "https://arxiv.org/abs/2612.38665",
+    "description": "We examine the extent to which generative AI is used in diplomatic statements at the United Nations. We score more than 11,000 national statements from 2022 to 2026 with two commercial AI detectors, Pangram and GPTZero, and report three key findings. First, whereas the detectors flag no statements before the release of ChatGPT, in 2026 they identify between 43 and 53 percent of statements as incorporating at least some AI-generated text. Second, prevalence is highest among countries with fewer diplomats and low per-capita income, and lowest among major powers and in jointly negotiated resolutions. Third, AI-flagged statements use longer words, more nominalizations, and shorter sentences than other statements by the same country, but we do not find strong evidence of homogenization of content. Our findings suggest that AI-assisted drafting may compensate for a lack of diplomatic resources, and we discuss implications for participation, signaling, and deliberation in multilateral diplomacy.",
+    "authors": "Lundgren, Walterskirchen",
+    "source": "arXiv",
+    "paper_id": "arxiv:2612.38665"
+  },
+  "https://arxiv.org/abs/2612.38693": {
+    "title": "AI and the Labor Bubble: A General Equilibrium Theory of the Rise and Fall of Mass Employment",
+    "link": "https://arxiv.org/abs/2612.38693",
+    "description": "Advances in artificial intelligence have raised concerns that machines could displace large numbers of workers. We develop a general equilibrium model that explains how automation might first expand wage employment and eventually eliminate it. Automation leaves fewer tasks for employees but can also help entrepreneurs oversee more production. As more productive firms expand, some proprietors can earn more working for someone else. When automation is nearly complete, however, even large firms need few employees. We call the resulting rise and fall in the population share of wage earners the labor bubble, which captures the idea that mass wage employment may be a historically contingent feature of market economies. We prove that if the wage share of output has a nonnegative initial slope, wage employment initially rises and peaks later than the wage share. This holds for every correlation between entrepreneurial and worker ability in our baseline model. In our calibration, the wage share peaks when about 31 percent of tasks are automated. The fraction of the population earning wages continues to rise until about 91.5 percent are automated. In our simulations, moving from no automation to near-full automation lowers income inequality under equal capital ownership and raises it under concentrated ownership. At full automation, taxes on entrepreneurial profits finance transfers to nonparticipants. The tax rate that maximizes the transfer per recipient is lower than the revenue-maximizing rate because higher taxes increase the number of recipients.",
+    "authors": "Chen, Zhang",
+    "source": "arXiv",
+    "paper_id": "arxiv:2612.38693"
+  },
+  "https://arxiv.org/abs/2612.39375": {
+    "title": "The Missing First Rung: Young Workers in AI-Exposed Occupations Before and After ChatGPT",
+    "link": "https://arxiv.org/abs/2612.39375",
+    "description": "In the occupations where AI is now used most, the number of workers aged 20-24 for every worker aged 35-44 is a fifth lower than it was in 2014-19. In occupations with no measured AI use, it is 6% lower. Using public data on 294 occupations from 2014 to 2025, I ask who fell behind, and when. Only one age group shows a clear loss. Employment of workers aged 20-24 fell further where AI exposure is higher; at ages 25-34, 35-44 and 45-54 I find no clear pattern. But much of the fall, by most measures more than half, came early. The ratio in exposed occupations was already 15% below normal in 2022, a year that ended one month after ChatGPT was released. A chart that begins in 2022 misses this. The gap between exposed and unexposed occupations was at its widest in 2025, though its growth since 2022 is not yet distinguishable from noise. The data cannot say whether AI, remote work or something else is the cause. I set out which 2026 figures would count as evidence, though weak evidence, that the gap is widening or closing.",
+    "authors": "Pel\\'aez",
+    "source": "arXiv",
+    "paper_id": "arxiv:2612.39375"
   }
 }
